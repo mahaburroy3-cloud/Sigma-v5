@@ -179,7 +179,7 @@ function getCommandArgs(msg) {
 const Lovesbutton = {
     reply_markup: {
         inline_keyboard: [
-            [{ text: '⟬ Help MenU ⟭', callback_data: 'help_menu' }, { text: '⟬ Misc MenU ⟭', callback_data: 'misc_menu' }],
+            [{ text: '|| Bug Menu', callback_data: 'bug_menu' }, { text: '|| Misc Menu', callback_data: 'misc_menu' }],
             [{ text: '⟬ ChanneL ⟭', url: `${config.channel}` }],
             [{ text: '⟬ GrouP ⟭', url: `${config.group}` }]
         ]
@@ -377,11 +377,11 @@ function MainSYLoVe(name, uptime, love) {
     const status = GetSYLoVe(love);
     return (
         `<blockquote>` +
-        `${E.lips}╭─〔 ${E.devil} <b>${config.bot}</b> ${E.devil} 〕─╮\n` +
+        `${E.lips}╭─〔 ${E.devil} <b>EMPIRE BUG BOT V8</b> ${E.devil} 〕─╮\n` +
         `│ ${E.star2} <b>NAME:</b> <code>${escapeHtml(name)}</code>\n` +
-        `│ ${E.spider} <b>ID:</b> <code>${love}</code>\n` +
+        `│ ${E.spider} <b>DEVELOPER:</b> <code>${escapeHtml(config.S7)}</code>\n` +
         `│ ${E.chart} <b>STATUS:</b> ${status}\n` +
-        `│ ${E.bolt} <b>ONLINE:</b> <code>${uptime}</code>\n` +
+        `│ ${E.bolt} <b>ONLINE TIME:</b> <code>${uptime}</code>\n` +
         `${E.lips}╰──────────────${E.bolt}─╯` +
         `</blockquote>`
     );
@@ -897,46 +897,52 @@ function startSYloveBot(token) {
                     return;
                 }
 
-                if (query.data === 'help_menu') {
-                const helpText =
-                    MainSYLoVe(name, getRuntime(), uid) +
-                    `\n<blockquote>${E.star} <b>HELP MENU</b>\n` +
-                    `${E.green} /start, /menu — open menu\n` +
-                    `${E.green} /help — list safe commands\n` +
-                    `${E.green} /status — connection status\n` +
-                    `${E.green} /checkmembership — verify access\n` +
-                    `${E.green} /reqpair number — connect your account\n` +
-                    `${E.green} /delpair number — remove your session\n` +
-                    `${E.green} /listgc — list your WhatsApp groups</blockquote>`;
-                    await editMenu(helpText);
+                if (query.data === 'bug_menu') {
+                    if (!LoveGlobalState(uid)) return sendSYLove(S7, chatId);
+                    const bugText =
+                        MainSYLoVe(name, getRuntime(), uid) +
+                        `\n<blockquote>${E.drink}╔══════〔 ${E.star} 𝗕𝗨𝗚 𝗠𝗘𝗡𝗨 ${E.star} 〕══════╗\n` +
+                        `╠══════════════════════════════╣\n` +
+                        `║ ${E.spider} 𝗔𝗡𝗗𝗥𝗢𝗜𝗗 / 𝗜𝗢𝗦\n` +
+                        `║ Crash and disruptive operations are not available.\n` +
+                        `╠══════════════════════════════╣\n` +
+                        `║ ${E.think} 𝗦𝗔𝗙𝗘 𝗦𝗘𝗦𝗦𝗜𝗢𝗡 𝗧𝗢𝗢𝗟𝗦\n` +
+                        `║  ├─ /reqpair number — pair your own account\n` +
+                        `║  ├─ /delpair number — remove your session\n` +
+                        `║  ├─ /status — check your connection\n` +
+                        `║  └─ /listgc — read your connected groups\n` +
+                        `╚══════════════════════════════╝</blockquote>`;
+                    await editMenu(bugText);
                     return;
                 }
 
                 if (query.data === 'misc_menu') {
                     if (!LoveGlobalState(uid)) return sendSYLove(S7, chatId);
-                const miscText =
-                    MainSYLoVe(name, getRuntime(), uid) +
-                    `\n<blockquote>${E.drink}╔══════〔 ${E.star} 𝗠𝗜𝗦𝗖 𝗠𝗘𝗡𝗨 ${E.star} 〕══════╗\n` +
-                    `╠══════════════════════════════╣\n` +
-                    `║ ${E.spider} 𝗪𝗛𝗔𝗧𝗦𝗔𝗣𝗣 𝗦𝗘𝗦𝗦𝗜𝗢𝗡\n` +
-                    `║  ├─ /reqpair number\n` +
-                    `║  ├─ /delpair number\n` +
-                    `║  ├─ /listgc\n` +
-                    `╠══════════════════════════════╣\n` +
-                    `║ ${E.think} 𝗧𝗢𝗞𝗘𝗡 𝗠𝗔𝗡𝗔𝗚𝗘𝗠𝗘𝗡𝗧\n` +
-                    `║  ├─ /addtoken token\n` +
-                    `║  ├─ /deltoken token\n` +
-                    `║  ├─ /mytoken\n` +
-                    `╠══════════════════════════════╣\n` +
-                    `║ ${E.star} 𝗣𝗥𝗘𝗠𝗜𝗨𝗠 / 𝗥𝗘𝗦𝗘𝗟𝗟𝗘𝗥\n` +
-                    `║  ├─ /addprem ID  ├─ /delprem ID\n` +
-                    `║  ├─ /listprem  ├─ /addresell ID\n` +
-                    `║  ├─ /delresell ID  ├─ /listresell\n` +
-                    `╠══════════════════════════════╣\n` +
-                    `║ ${E.skull} 𝗢𝗪𝗡𝗘𝗥\n` +
-                    `║  ├─ /listuser  ├─ /state 0 | 1\n` +
-                    `╚══════════════════════════════╝</blockquote>`;
+                    const miscText =
+                        MainSYLoVe(name, getRuntime(), uid) +
+                        `\n<blockquote>${E.drink}╔══════〔 ${E.star} 𝗠𝗜𝗦𝗖 𝗠𝗘𝗡𝗨 ${E.star} 〕══════╗\n` +
+                        `╠══════════════════════════════╣\n` +
+                        `║ ${E.spider} 𝗪𝗛𝗔𝗧𝗦𝗔𝗣𝗣 𝗦𝗘𝗦𝗦𝗜𝗢𝗡\n` +
+                        `║  ├─ /reqpair number\n` +
+                        `║  ├─ /delpair number\n` +
+                        `║  └─ /listgc\n` +
+                        `╠══════════════════════════════╣\n` +
+                        `║ ${E.think} 𝗧𝗢𝗞𝗘𝗡 𝗠𝗔𝗡𝗔𝗚𝗘𝗠𝗘𝗡𝗧\n` +
+                        `║  ├─ /addtoken token\n` +
+                        `║  ├─ /deltoken token\n` +
+                        `║  └─ /mytoken\n` +
+                        `╠══════════════════════════════╣\n` +
+                        `║ ${E.star} 𝗣𝗥𝗘𝗠𝗜𝗨𝗠 / 𝗥𝗘𝗦𝗘𝗟𝗟𝗘𝗥\n` +
+                        `║  ├─ /addprem ID  ├─ /delprem ID\n` +
+                        `║  ├─ /listprem  ├─ /addresell ID\n` +
+                        `║  └─ /delresell ID  ├─ /listresell\n` +
+                        `╠══════════════════════════════╣\n` +
+                        `║ ${E.skull} 𝗢𝗪𝗡𝗘𝗥\n` +
+                        `║  ├─ /listuser  ├─ /state 0 | 1\n` +
+                        `║  └─ /status  ├─ /help\n` +
+                        `╚══════════════════════════════╝</blockquote>`;
                     await editMenu(miscText);
+                    return;
                 }
             } catch (err) {
                 log('error', 'CALLBACK', err.message);

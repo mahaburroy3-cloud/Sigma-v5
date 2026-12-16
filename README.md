@@ -2,9 +2,18 @@
 
 Sigma Bot connects a Telegram bot to WhatsApp sessions that belong to the people using it. It keeps the original project layout and visual style while exposing only the safe management commands listed below.
 
+## Downloads
+
+- [Download the latest project ZIP](https://github.com/mahaburroy3-cloud/Sigma-v5/archive/refs/heads/main.zip)
+- [Project image](https://raw.githubusercontent.com/mahaburroy3-cloud/Sigma-v5/main/Loves.jpg)
+
+The ZIP link is GitHub's generated source archive for the current `main` branch, so it includes the latest menu and documentation updates.
+
 ## What changed for safety
 
 Crash, destructive-payload, and DDoS commands are intentionally not included. They are not restored as test commands: even isolated-looking WhatsApp payloads can affect real third-party accounts. The original source did not contain standard Telegram group-moderation commands; `/listgc` remains as a read-only list of groups for the current Telegram user's own WhatsApp sessions.
+
+The start menu provides side-by-side **|| Bug Menu** and **|| Misc Menu** buttons. The Bug Menu explicitly states that disruptive operations are unavailable and lists safe session tools; the Misc Menu lists only implemented management commands.
 
 Telegram bot tokens and the owner ID are read from `.env`. WhatsApp login files and the runtime user/token database are local-only and ignored by Git.
 
