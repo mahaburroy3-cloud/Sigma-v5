@@ -25,6 +25,8 @@ Telegram bot tokens and the owner ID are read from `.env`. WhatsApp login files 
 
 Never upload `.env` or `Love/auth/`. If a token was ever committed or shared, revoke it with BotFather and create a replacement before starting the bot.
 
+If startup says the token is missing, check that the file is named exactly `.env` (not `.env.txt`) and that you started the terminal in the project folder. Use Node.js 20.6 or newer.
+
 ## Commands
 
 - `/start`, `/menu`, `/help`, `/commands`, `/status`, `/checkmembership`
@@ -36,4 +38,4 @@ Owner and reseller actions check the Telegram sender's ID rather than the chat I
 
 ## Validation and limitations
 
-Run `npm run check` to check the JavaScript syntax. A live Telegram login and WhatsApp pairing require your own credentials and accounts, so those cannot be verified from this repository environment.
+Run `npm run check` and `npm test` to check JavaScript syntax and the Telegram compatibility layer. A live Telegram login and WhatsApp pairing require your own credentials and accounts, so those cannot be verified from this repository environment.
