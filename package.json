@@ -2,18 +2,20 @@
   "name": "sigma-bot",
   "version": "2.0.0",
   "description": "Telegram and WhatsApp management bot",
+  "engines": {
+    "node": ">=20.6.0"
+  },
   "scripts": {
-    "start": "node syed.js",
-    "check": "node --check syed.js && node --check proxy.js && node --check config.js"
+    "start": "node --env-file=.env syed.js",
+    "check": "node --check syed.js && node --check proxy.js && node --check config.js && node --check telegram-compat.js",
+    "test": "node --test"
   },
   "dependencies": {
-    "@whiskeysockets/baileys": "npm:kashmiribailey",
-    "chalk": "^5.6.2",
-    "crypto": "^1.0.1",
+    "@whiskeysockets/baileys": "6.7.23",
     "http-proxy-agent": "^7.0.2",
     "https-proxy-agent": "^7.0.6",
     "node-cache": "^5.1.2",
-    "node-telegram-bot-api": "^0.67.0",
+    "node-telegram-bot-api": "2.5.0",
     "pino": "^10.3.0",
     "socks-proxy-agent": "^8.0.5"
   }

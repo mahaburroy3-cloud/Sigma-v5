@@ -1,0 +1,39 @@
+# Sigma Bot
+
+Sigma Bot connects a Telegram bot to WhatsApp sessions that belong to the people using it. It keeps the original project layout and visual style while exposing only the safe management commands listed below.
+
+## What changed for safety
+
+Crash, destructive-payload, and DDoS commands are intentionally not included. They are not restored as test commands: even isolated-looking WhatsApp payloads can affect real third-party accounts. The original source did not contain standard Telegram group-moderation commands; `/listgc` remains as a read-only list of groups for the current Telegram user's own WhatsApp sessions.
+
+Telegram bot tokens and the owner ID are read from `.env`. WhatsApp login files and the runtime user/token database are local-only and ignored by Git.
+
+## Run it (beginner steps)
+
+1. Install Node.js 20.6 or newer.
+2. Download and unzip the project.
+3. Copy `.env.example` to a new file named `.env`.
+4. Open `.env` in a text editor. Set `TELEGRAM_BOT_TOKEN` using a newly created token from BotFather and set `ADMIN_TELEGRAM_ID` to your numeric Telegram user ID. Keep the channel and group IDs correct for your own community. Run token-management commands in a private chat so the token is not visible in group history.
+5. In a terminal opened in the project folder, run:
+
+   ```sh
+   npm install
+   npm start
+   ```
+
+6. In Telegram, send `/start`, then `/help`. To connect your own WhatsApp account, send `/reqpair` followed by your number in international format and follow the pairing instructions.
+
+Never upload `.env` or `Love/auth/`. If a token was ever committed or shared, revoke it with BotFather and create a replacement before starting the bot.
+
+## Commands
+
+- `/start`, `/menu`, `/help`, `/commands`, `/status`, `/checkmembership`
+- `/reqpair number`, `/delpair number`, `/listgc`
+- `/addtoken token`, `/deltoken token`, `/mytoken`
+- Owner: `/addresell ID`, `/delresell ID`, `/listresell`, `/addprem ID`, `/delprem ID`, `/listprem`, `/listuser`, `/state 0|1`
+
+Owner and reseller actions check the Telegram sender's ID rather than the chat ID. `/listgc` only reads sessions belonging to the current Telegram sender.
+
+## Validation and limitations
+
+Run `npm run check` to check the JavaScript syntax. A live Telegram login and WhatsApp pairing require your own credentials and accounts, so those cannot be verified from this repository environment.

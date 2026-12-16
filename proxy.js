@@ -8,9 +8,6 @@
  * Supports: socks5://, socks4://, http://, https://
  * Add proxies in config.js → proxies: [ ... ]
  *
- * Free SOCKS5 proxy lists:
- *   https://www.proxy-list.download/SOCKS5
- *   https://spys.one/free-proxy-list/
  */
 
 let SocksProxyAgent, HttpsProxyAgent, HttpProxyAgent;
@@ -38,7 +35,12 @@ function makeAgent(proxyUrl) {
         if (!SocksProxyAgent) throw new Error('socks-proxy-agent not installed');
         return new SocksProxyAgent('socks5://' + url);
     } catch (e) {
-        console.warn(`[PROXY] Cannot create agent for "${url}": ${e.message}`);
+        let safeUrl = '[invalid proxy URL]';
+        try {
+            const parsed = new URL(url);
+            safeUrl = `${parsed.protocol}//${parsed.host}`;
+        } catch (_) {}
+        console.warn(`[PROXY] Cannot create agent for "${safeUrl}": ${e.message}`);
         return null;
     }
 }

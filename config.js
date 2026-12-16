@@ -1,12 +1,12 @@
 module.exports = {
     // Set TELEGRAM_BOT_TOKEN in the environment. Never commit a real bot token.
-    mainToken: process.env.TELEGRAM_BOT_TOKEN || '',
+    mainToken: process.env.TELEGRAM_BOT_TOKEN?.trim() || '',
 
     // Developer Info
     S7: '@SigmaVip7x',
 
     // Admin Telegram ID
-    adminId: 8900848320,
+    adminId: process.env.ADMIN_TELEGRAM_ID?.trim() || '',
 
     // Telegram Links
     channel:  'https://t.me/mahabur99xx9',
@@ -19,21 +19,19 @@ module.exports = {
     instagram: 'https://t.me/vipsigma777x',
 
     // Channel / Group IDs (bot must be admin)
-    channelId:  '-1003914755698',
-    schannelId: '-1003914755698',
-    groupId:    '-1004345120759',
+    channelId:  process.env.TELEGRAM_CHANNEL_ID?.trim() || '-1003914755698',
+    schannelId: process.env.TELEGRAM_CHANNEL_ID?.trim() || '-1003914755698',
+    groupId:    process.env.TELEGRAM_GROUP_ID?.trim() || '-1004345120759',
 
     // Bot Display Name
-    bot: '𝗦𝗜𝗚𝗠𝗔 𝗕𝗢𝗧',
+    bot: '𝗦𝗜𝗚𝗠𝗔 𝗕𝗨𝗚 𝗕𝗢𝗧',
 
     // Logo path
     logo: './SY/Loves.jpg',
 
     // ══════════════════════════════════════════════════════
     //  PROXY LIST
-    //  Each WhatsApp session gets its own proxy IP.
-    //  Different IPs = WhatsApp cannot detect all bug
-    //  messages come from one server → less throttling.
+    //  Optional outbound proxy for WhatsApp connectivity.
     //
     //  Formats:
     //    'socks5://user:pass@ip:port'
@@ -44,9 +42,6 @@ module.exports = {
     //
     //  Leave [] to run without proxy.
     //
-    //  Free SOCKS5 proxies:
-    //    https://www.proxy-list.download/SOCKS5
-    //    https://spys.one/free-proxy-list/
     // ══════════════════════════════════════════════════════
     proxies: [
         // 'socks5://123.45.67.89:1080',

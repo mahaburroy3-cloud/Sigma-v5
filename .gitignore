@@ -1,3 +1,8 @@
 .env
 Love/auth/
+Love/data.json
+Love/user.json
+Love/list.txt
+Love/listgc.txt
 node_modules/
+*.zip
